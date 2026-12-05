@@ -1,0 +1,13 @@
+# Python
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# Environment
+.env
