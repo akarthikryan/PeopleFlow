@@ -45,4 +45,10 @@ dist/
 # IDE
 .vscode/
 .idea/
+
+DB_NAME=peopleflow
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_HOST=localhost
+DB_PORT=5432
 >>>>>>> a121c5c91d2065c2a5126a2d5d5a9e5f067ada23
