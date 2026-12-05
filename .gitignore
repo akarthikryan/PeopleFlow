@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Python
 env/
 __pycache__/
@@ -11,3 +12,37 @@ media/
 
 # Environment
 .env
+=======
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# React
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+>>>>>>> a121c5c91d2065c2a5126a2d5d5a9e5f067ada23
