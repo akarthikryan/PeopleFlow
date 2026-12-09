@@ -54,7 +54,10 @@ class DesignationListCreateAPIView(generics.ListCreateAPIView):
     ).all()
 
     serializer_class = DesignationSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [
+        IsAuthenticated,
+        DepartmentAccessPermission
+    ]
 
 
 class DesignationDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
@@ -64,4 +67,7 @@ class DesignationDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     ).all()
 
     serializer_class = DesignationSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [
+        IsAuthenticated,
+        DepartmentAccessPermission
+        ]
