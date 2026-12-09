@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     # Company modules
     'modules.accounts.apps.AccountsConfig',
     'modules.departments.apps.DepartmentsConfig',
+    'modules.employees.apps.EmployeesConfig',
 ]
 
 AUTH_USER_MODEL = "accounts.User"
