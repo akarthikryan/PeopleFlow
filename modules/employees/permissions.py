@@ -5,52 +5,46 @@ from modules.accounts.models import User
 
 
 class EmployeePermission(BasePermission):
-
     """
-    Admin:
-        Full employee management access.
+    Role-based permissions:
+
+    ADMIN:
+        Full access to employee records.
 
     HR:
-        Can create, view and update employees.
+        Can create, view and update employee records.
 
-    Employee:
+    EMPLOYEE:
         Can only view their own employee profile.
+        Cannot create, update or delete employee records.
     """
 
     def has_permission(self, request, view):
-
         user = request.user
 
-        if not user or not user.is_authenticated:
+        if not user or not user.is_authenticated or not user.is_active:
             return False
 
-        # Admin: Full access
         if user.role == User.Role.ADMIN:
             return True
 
-        # HR: Read and write access
         if user.role == User.Role.HR:
             return True
 
-        # Employee: Read-only access
         if user.role == User.Role.EMPLOYEE:
             return request.method in SAFE_METHODS
 
         return False
 
     def has_object_permission(self, request, view, obj):
-
         user = request.user
 
-        # Admin can access every employee
         if user.role == User.Role.ADMIN:
             return True
 
-        # HR can access every employee
         if user.role == User.Role.HR:
             return True
 
-        # Employee can access only their own profile
         if user.role == User.Role.EMPLOYEE:
             return obj.user_id == user.id
 
